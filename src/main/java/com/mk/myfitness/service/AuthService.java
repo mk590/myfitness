@@ -1,6 +1,8 @@
 package com.mk.myfitness.service;
 
+import com.mk.myfitness.dto.AuthResponse;
 import com.mk.myfitness.dto.LoginRequest;
+import com.mk.myfitness.dto.AuthResponse;
 import com.mk.myfitness.entity.AppUser;
 import com.mk.myfitness.repository.AppUserRepo;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -11,11 +13,13 @@ public class AuthService {
 
     AppUserRepo appUserRepo;
     BCryptPasswordEncoder passwordEncoder = new BCryptPasswordEncoder();
-    public AuthService(AppUserRepo ip_repo){
+    JwtService jwtService;
+    public AuthService(AppUserRepo ip_repo,JwtService ip_jwt){
         this.appUserRepo=ip_repo;
+        this.jwtService=ip_jwt;
     }
 
-    public AppUser authenticateUser(LoginRequest req){
+    public AuthResponse authenticateUser(LoginRequest req){
 //        AppUser fetched_user=appUserRepo.findByEmail(req.getEmail()); //-- due to use optional i have to modify here
         AppUser fetched_user=appUserRepo.findByEmail(req.getEmail()).orElseThrow(()->new RuntimeException("user not found"));
         if (!passwordEncoder.matches(
@@ -24,6 +28,9 @@ public class AuthService {
 
             throw new RuntimeException("Invalid password");
         }
-        return fetched_user;
+
+
+        String token = jwtService.generateToken(fetched_user.getEmail());
+        return new AuthResponse(token);
     }
 }

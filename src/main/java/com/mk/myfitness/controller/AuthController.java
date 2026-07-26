@@ -1,5 +1,6 @@
 package com.mk.myfitness.controller;
 
+import com.mk.myfitness.dto.AuthResponse;
 import com.mk.myfitness.dto.LoginRequest;
 import com.mk.myfitness.dto.RegisterRequest;
 import com.mk.myfitness.entity.AppUser;
@@ -33,9 +34,9 @@ public AuthController(UserService ip_us,AuthService ip_as){
                 .body(savedUser);
     }
 
-    @PostMapping("/login   ")
-    public ResponseEntity<AppUser> validateUser(@RequestBody LoginRequest request){
-    AppUser fetched_user= authService.authenticateUser(request);
+    @PostMapping("/login")
+    public ResponseEntity<AuthResponse> validateUser(@RequestBody LoginRequest request){
+    AuthResponse fetched_user= authService.authenticateUser(request);
     return ResponseEntity.status(HttpStatus.ACCEPTED).body(fetched_user);
     }
 }

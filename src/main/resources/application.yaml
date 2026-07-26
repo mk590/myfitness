@@ -28,9 +28,9 @@ spring:
         format_sql: true
 
 
-  jwt:
-    secret: "9a4f2c8d3e1b6a7f8g9h0i1j2k3l4m5n6o7p8q9r0s1t2u3v4w5x6y7z8a9b0c1d" # Must be a long, secure random string
-    expiration: 86400000 # 24 hours in milliseconds
+jwt:
+  secret: "9a4f2c8d3e1b6a7f8g9h0i1j2k3l4m5n6o7p8q9r0s1t2u3v4w5x6y7z8a9b0c1d" # Must be a long, secure random string
+  expiration: 86400000 # 24 hours in milliseconds
 
 
 
