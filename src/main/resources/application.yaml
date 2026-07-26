@@ -6,7 +6,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/fitnessdb
     username: postgres
-    password: 0000
+    password: "0000"
     driver-class-name: org.postgresql.Driver
 
   # Hibernate settings
@@ -30,7 +30,7 @@ spring:
 
   jwt:
     secret: "9a4f2c8d3e1b6a7f8g9h0i1j2k3l4m5n6o7p8q9r0s1t2u3v4w5x6y7z8a9b0c1d" # Must be a long, secure random string
-    expiration-ms: 86400000 # 24 hours in milliseconds
+    expiration: 86400000 # 24 hours in milliseconds
 
 
 
